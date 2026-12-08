@@ -18,6 +18,7 @@ from typing import Optional
 
 from pytubefix.exceptions import RegexMatchError, InterpretationError
 from pytubefix.jsinterp import JSInterpreter, extract_player_js_global_var
+from pytubefix.sig_nsig import url_builder
 from pytubefix.sig_nsig.node_runner import (
     NodeRunner,
     NodeRunnerEmptyResponseError,
@@ -197,13 +198,27 @@ class Cipher:
 
         self._sig_param_val = None
         self._nsig_param_val = None
-        self.sig_function_name = self.get_sig_function_name(js, js_url)
-        self.nsig_function_name = self.get_nsig_function_name(js, js_url)
+        runner_js = js
+        try:
+            self.sig_function_name = self.get_sig_function_name(js, js_url)
+        except RegexMatchError:
+            # Players since December 2026 (05692067, 4478f82b) have no
+            # standalone signature function: both transforms run inside the
+            # URL builder. Fall back to it only when no legacy pattern matches.
+            builder = url_builder.find_url_builder(js)
+            if builder is None:
+                raise
+            logger.debug("Using URL builder %s%s for sig and nsig", builder.name, builder.args)
+            self.sig_function_name = url_builder.SIG_SOLVER
+            self.nsig_function_name = url_builder.NSIG_SOLVER
+            runner_js = url_builder.inject_solvers(js, builder)
+        else:
+            self.nsig_function_name = self.get_nsig_function_name(js, js_url)
 
-        self.runner_sig = NodeRunner(js)
+        self.runner_sig = NodeRunner(runner_js)
         self.runner_sig.load_function(self.sig_function_name)
 
-        self.runner_nsig = NodeRunner(js)
+        self.runner_nsig = NodeRunner(runner_js)
         self.runner_nsig.load_function(self.nsig_function_name)
 
         self.calculated_n = None
