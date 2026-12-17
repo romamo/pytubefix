@@ -1,0 +1,49 @@
+# shipmill reads this file on every run: https://github.com/shipmill/shipmill
+requires = ">=0.336"
+name = "pytubefix"
+
+# No releases: ydtb pins this fork by commit, so a merge to main is what ships (Roman, 2026-12-17)
+mode = "off"
+branch = "main"
+version_files = "none"
+
+[changelog]
+path = "CHANGELOG.md"
+style = "keep-a-changelog"
+fragments = "changelog.d"
+
+# Roman, 2026-12-17: an experimental full-cycle project at maximum autonomy: the gate takes every
+# decision shipmill lets it take. The fork stands alone: nothing is sent to JuanBindez/pytubefix.
+[autonomy]
+triage = "act"
+fix = "act"
+land = "act"                        # merge on green CI (.github/workflows/ci.yml)
+release = "act"
+revert = "act"                      # a red main is reverted without a person
+intake = "propose"                  # the highest intake allows
+upgrade = "act"
+
+# Every zone at its floor (Roman, 2026-12-17: maximum autonomy)
+[decisions]
+veto_hours = 1
+accepted-spec = "notify"
+contract-change = "act"
+contract-addition = "act"
+security = "notify"
+deploy-step = "act"
+protected = "act"
+area-record = "act"
+interpretation = "act"
+triage-verdict = "act"
+implementation = "act"
+
+[agents]
+prompt = "/shipmill:github-issue-triage {repo} triage the new issues"
+plugin = "host"
+app_id = 5209412                    # sessions write as shipmill-romamo[bot]
+mode = "headless"                   # nobody watches the session: questions go to GitHub as needs-decision
+retry_hours = 24
+
+# A component of the YDTB product; romamo/ydtb's gate is its coordinator
+[product]
+home = "romamo/ydtb"
