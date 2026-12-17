@@ -11,6 +11,7 @@ The pytubefix that romamo/ydtb downloads YouTube through: it keeps up with YouTu
 ## Goals
 
 - G-1: A pytubefix fault ydtb meets in production (a new YouTube player, a changed signature or n function) is fixed here by an agent with no person in the session. Check: a fault reported from romamo/ydtb is fixed and merged here, and ydtb repins to that commit, with no human commit. By: 2026-12-31
+  serves: G-1
 
 ## Non-goals
 
