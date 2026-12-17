@@ -13,6 +13,8 @@ tests/test_helpers.py::test_create_mock_html_json
 tests/test_main.py::test_js_caching
 tests/test_main.py::test_video_unavailable
 tests/test_query.py::test_repr
+tests/test_streams.py::test_caption_tracks
+tests/test_streams.py::test_captions
 tests/test_streams.py::test_default_filename
 tests/test_streams.py::test_download_with_existing
 tests/test_streams.py::test_download_with_existing_no_skip
