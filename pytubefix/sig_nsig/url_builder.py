@@ -280,6 +280,7 @@ def inject_solvers(js: str, builder: UrlBuilder) -> str:
         f"var {NSIG_SOLVER}=function(n){{"
         "var r=_pytubefix_url_builder_solve(void 0,n).n;"
         'if(typeof r!=="string")throw new Error("URL builder returned no n");'
+        'if(r===n)throw new Error("URL builder left n unchanged");'
         "return r};"
     )
     return js.replace(_PLAYER_END, solvers + _PLAYER_END)
