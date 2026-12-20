@@ -44,6 +44,6 @@ app_id = 5209412                    # sessions write as shipmill-romamo[bot]
 mode = "headless"                   # nobody watches the session: questions go to GitHub as needs-decision
 retry_hours = 24
 
-# A component of the YDTB product; romamo/ydtb's gate is its coordinator
+# A component of the YDTB product; its home and coordinator is the private romamo/YdtbOS (Roman, 2026-12-20)
 [product]
-home = "romamo/ydtb"
+home = "romamo/YdtbOS"
