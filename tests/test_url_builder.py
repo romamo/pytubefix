@@ -9,7 +9,7 @@ through the function that builds a stream URL.
 import pytest
 
 from pytubefix.cipher import Cipher
-from pytubefix.exceptions import RegexMatchError
+from pytubefix.exceptions import InterpretationError, RegexMatchError
 from pytubefix.sig_nsig import url_builder
 
 I_SET, I_ALR, I_YES = 38, 400, 178
@@ -95,6 +95,22 @@ def test_cipher_falls_back_to_url_builder(player):
         assert cipher.nsig_function_name == url_builder.NSIG_SOLVER
         assert cipher.get_sig("abc") == "cbaX"
         assert cipher.get_nsig("abcd") == "dcba"
+    finally:
+        cipher.runner_sig.close()
+        cipher.runner_nsig.close()
+
+
+def test_url_builder_that_leaves_n_unchanged_raises():
+    # The solver calls the first other prototype method; if that is not the
+    # n transform, an unchanged n must not pass as a solved one.
+    js = PLAYERS["local"][0].replace(
+        "g.ua.prototype.apply=",
+        "g.ua.prototype.toString=function(){return this.u};g.ua.prototype.apply=",
+    )
+    cipher = Cipher(js=js, js_url="https://example.com/base.js")
+    try:
+        with pytest.raises(InterpretationError):
+            cipher.get_nsig("abcd")
     finally:
         cipher.runner_sig.close()
         cipher.runner_nsig.close()
