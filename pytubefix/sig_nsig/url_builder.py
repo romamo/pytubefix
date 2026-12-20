@@ -206,9 +206,11 @@ def find_url_builder(js: str) -> Optional[UrlBuilder]:
     i_set, i_alr, i_yes = (entries.index(word) for word in ("set", "alr", "yes"))
 
     tbl = re.escape(table_name)
-    position = r"(?:(?P<{0}var>" + _IDENT + r")\^)?(?P<{0}>\d+)"
+    # The minifier may break a line anywhere in the call, as fa0822aa does
+    # in ``g.d[l^\n8217]``, so whitespace is allowed between its tokens.
+    position = r"\s*(?:(?P<{0}var>" + _IDENT + r")\s*\^\s*)?(?P<{0}>\d+)\s*"
     set_call = re.compile(
-        r"\[" + tbl + r"\[" + position.format("k1") + r"\]\]\(\s*"
+        r"\[\s*" + tbl + r"\[" + position.format("k1") + r"\]\s*\]\s*\(\s*"
         + tbl + r"\[" + position.format("k2") + r"\]\s*,\s*"
         + tbl + r"\[" + position.format("k3") + r"\]\s*\)"
     )

@@ -44,7 +44,35 @@ def _player(builder: str, call: str, key: int) -> str:
     )
 
 
+def _comma_player() -> str:
+    """The builder of fa0822aa, cut down: a guarded comma expression whose
+    set call the minifier breaks across lines after ``g.d[l^``."""
+    words = [f"w{i}" for i in range(4004)]
+    words[200], words[310], words[3187] = "set", "alr", "yes"
+    return (
+        "var _yt_player={};(function(g){var window=this;var Id;"
+        'g.d="' + "{".join(words) + '".split("{");g.D=[];'
+        "g.Kl=function(u,flag){this.u=u;this.p={}};"
+        "g.Kl.prototype.set=function(k,v){this.p[k]=v};"
+        "g.Kl.prototype.get=function(k){return this.p[k]};"
+        "g.Kl.prototype.clone=function(){return this};"
+        "g.Kl.prototype.apply=function(){var n=this.p.n;"
+        'n&&(this.p.n=n.split("").reverse().join(""))};'
+        "g.pl=function(a,b,e,f,m){"
+        'm.set(e,encodeURIComponent(decodeURIComponent(f).split("").reverse().join("")+"X"))};'
+        "Id=function(a,b,c,e,f,h,k){var l=b^a;var m,p,q;"
+        "((a^2)&15)>=7&&(a^61)<9&&(e=e===void 0?g.d[l^8485]:e,"
+        "f=f===void 0?g.d[l^8485]:f,g.D[l^8481]=l^13390838,m=new g.Kl(c,!0),"
+        "m[g.d[l^8679]](g.d[l^\n8217],g.d[l^11612]),"
+        "f&&(p=(0,g.pl)(l^8483,l^215,e,f,m)),q=m);return q};\n"
+        "g.x=Id(56,8471,g.d[10]);"
+        "})(_yt_player);"
+    )
+
+
 PLAYERS = {
+    # Id(56,8471,...) as in fa0822aa, set call split across lines
+    "comma": (_comma_player(), "Id", (56, 8471)),
     # pc(10,7144,...) as in 4478f82b
     "local": (_player("pc", 'pc(10,7144,"u")', 10 ^ 7144), "pc", (10, 7144)),
     # (0,g.Jf)(72,196,...) as in b485e332
