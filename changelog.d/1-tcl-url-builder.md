@@ -1,0 +1,4 @@
+### Added
+
+- The signature and n parameters are solved through the player's URL builder on TCL players
+  05692067, 4478f82b and b485e332, which the older patterns don't match (#1)
